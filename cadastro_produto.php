@@ -1,6 +1,9 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config/config.php';
 
+if (!isset($pdo) && class_exists('Config')) {
+    $pdo = Config::getConfig();
+}
 $erro = '';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
@@ -46,12 +49,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $nomeArquivo
         ]);
 
-        header('Location: produtos.php');
+        header('Location: index.php');
         exit;
     }
 }
-
-include 'cabecalho.php';
+    
+include __DIR__ . '/views/cabecalho.php';
 ?>
 
 <h2>Cadastrar Produto</h2>
@@ -72,4 +75,4 @@ include 'cabecalho.php';
     <button class="btn btn-cadastrar">Salvar Produto</button>
 </form>
 
-<?php include 'rodape.php'; ?>
+<?php include __DIR__ . '/views/rodape.php'; ?>

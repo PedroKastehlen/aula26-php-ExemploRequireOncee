@@ -1,10 +1,10 @@
 <?php
 class Produto{
-    private $nome;
-    private $descricao;
-    private $preco;
-    private $estoque;
-    private $id;
+    public $nome;
+    public $descricao;
+    public $preco;
+    public $estoque;
+    public $id;
 
     public function __construct($nome,$descricao,$preco,$estoque,$id = null){
     $this->setNome($nome);
@@ -22,7 +22,7 @@ class Produto{
 
 
   public function setNome($n)  { $this->nome = trim($n); }
-  public function setDescricao($d){ $this->descricao  = trim($c);}
+  public function setDescricao($d){ $this->descricao  = trim($d);}
   public function setPreco($p){ $this->preco  = trim($p);}
   public function setEstoque($e){ $this->estoque  = trim($e);}
   public function setId($id)  { $this->id = $id; }

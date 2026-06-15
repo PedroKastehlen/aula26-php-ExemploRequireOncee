@@ -8,6 +8,8 @@ require_once __DIR__ . '/models/contatos/Contato.php';
 require_once __DIR__ . '/models/contatos/ContatoDAO.php';
 require_once __DIR__ . '/models/clientes/Cliente.php';
 require_once __DIR__ . '/models/clientes/ClienteDAO.php';
+require_once __DIR__ . '/models/produtos/Produto.php';
+require_once __DIR__ . '/models/produtos/ProdutoDAO.php';
 require_once __DIR__ . '/models/funcoes.php';
 
 $pagina = isset($_GET['p']) ? $_GET['p'] : 'contatos';
@@ -40,7 +42,7 @@ switch ($pagina){
         $clientes = $clienteDAO->readAll();
 
         include __DIR__ . '/views/cabecalho.php';
-        exibirTabelaContatos($clientes);
+        exibirTabelaClientes($clientes);
         include __DIR__ . '/views/rodape.php';
         break;
         
@@ -50,6 +52,21 @@ switch ($pagina){
 
         echo "<h2> Aqui vai aparecer o formulário de cadastro futuramente </h2>";
         include   __DIR__ . '/views/rodape.php';
+        break;
+
+    case 'produtos':
+        $produtoDAO = new ProdutoDAO();
+        $produtos = $produtoDAO->readAll();
+    
+        include __DIR__ . '/views/cabecalho.php';
+        exibirTabelaProdutos($produtos);
+        include __DIR__ . '/views/rodape.php';
+        break;
+
+    case 'produto-novo';
+        include __DIR__ . '/views/cabecalho.php';
+        echo "<h2> Aqui vai aparecer o formulário de cadastro futuramente </h2>";
+        include __DIR__ . '/views/rodape.php';
         break;
 
         default:

@@ -31,25 +31,36 @@ class Cliente{
       throw new Exception("Email inválido");
     $this->email = $e;
   }
-  public function setTelefone($t){ 
-    $this->telefone  = trim($t);
-    // 2. Remove parênteses, traços e espaços para validar apenas os números puros
-    // Exemplo: "(11) 99999-1111" vira "11999991111"
-    $apenasNumeros = preg_replace('/[^0-9]/', '', $telefoneLimpo);
 
-    // 3. Define o padrão Regex: Aceita de 10 a 11 dígitos numéricos puramente
-    // (DDD com 2 dígitos + número com 8 ou 9 dígitos)
-    $padraoCelular = '/^[0-9]{10,11}$/';
+  public function setCpf($c) { 
+        $this->cpf = trim($c); 
+  
+        // 1. Remove pontos e traços para validar apenas os números puros
+        // Exemplo: "123.456.789-00" vira "123456789
+  }
+  public function setTelefone($t) { 
+        // 1. Remove espaços normais do início e fim
+        $original = trim($t);
+        
+        // 2. Remove rigorosamente tudo o que NÃO for número (0-9)
+        // Isso elimina traços, parênteses, espaços normais e espaços especiais (\s)
+        $apenasNumeros = preg_replace('/[^0-9]/', '', $original);
 
-    // 4. Se não bater com o padrão, disparamos a exceção
-    if (!preg_match($padraoCelular, $apenasNumeros)) {
-        throw new Exception("Telefone inválido. Insira o DDD e o número corretamente.");
+        // 3. Define o padrão: Aceita de 10 a 11 dígitos numéricos puros
+        $padraoCelular = '/^[0-9]{10,11}$/';
+
+        // 4. Se não bater com o padrão de tamanho, dispara a exceção
+        if (!preg_match($padraoCelular, $apenasNumeros)) {
+            throw new Exception("Telefone inválido [Recebido: " . $original . "]. Insira o DDD e o número corretamente.");
+        }
+
+        // Se passou na validação, salvamos o telefone formatado original
+        $this->telefone = $original;
     }
 
-    // Se estiver tudo certo, guarda o telefone formatado original ou limpo
-    $this->telefone = $telefoneLimpo;
-
-  }
+  public function setEndereco($end) { 
+        $this->endereco = trim($end); 
+    }
   public function setId($id)  { $this->id = $id; }
 
   public function __toString() {

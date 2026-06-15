@@ -1,5 +1,6 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config/config.php';
+$pdo = Config::getConfig();
 
 $id = $_GET['id'] ?? 0;
 
@@ -11,11 +12,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $delete = $pdo->prepare("DELETE FROM clientes WHERE id=?");
     $delete->execute([$id]);
 
-    header('Location: clientes.php');
+    header('Location: index.php');
     exit;
 }
 
-include 'cabecalho.php';
+include __DIR__ . '/views/cabecalho.php';
 ?>
 
 <h2>Excluir Cliente</h2>
@@ -26,4 +27,4 @@ include 'cabecalho.php';
     <button class="btn btn-excluir">Confirmar Exclusão</button>
 </form>
 
-<?php include 'rodape.php'; ?>
+<?php include __DIR__ . '/views/rodape.php'; ?>

@@ -1,6 +1,6 @@
 <?php
-require_once 'config.php';
-
+require_once __DIR__ . '/config/config.php';
+$pdo = Config::getConfig();
 $erro = '';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
@@ -16,12 +16,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $stmt = $pdo->prepare("INSERT INTO clientes(nome,cpf,email,telefone,endereco) VALUES(?,?,?,?,?)");
         $stmt->execute([$nome,$cpf,$email,$telefone,$endereco]);
 
-        header('Location: clientes.php');
+        header('Location: index.php');
         exit;
     }
 }
 
-include 'cabecalho.php';
+include __DIR__ . '/views/cabecalho.php';
 ?>
 
 <h2>Cadastrar Cliente</h2>
@@ -38,4 +38,4 @@ include 'cabecalho.php';
     <button class="btn btn-cadastrar">Salvar Cliente</button>
 </form>
 
-<?php include 'rodape.php'; ?>
+<?php include __DIR__ . '/views/rodape.php'; ?>

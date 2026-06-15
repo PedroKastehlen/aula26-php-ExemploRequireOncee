@@ -4,7 +4,7 @@ require_once "config/config.php";
 class ProdutoDAO{
     private $conn;
 
-    private function __construct(){
+    public function __construct(){
         $this->conn = Config::getConfig();
     }
 
@@ -41,5 +41,23 @@ class ProdutoDAO{
         return $p;
     }
 
+     public function readAll() {
+        $sql = "SELECT * FROM produtos ORDER BY nome";
+        $stmt = $this->conn->query($sql);
+        $produtos = [];
+    
+        while ($dados = $stmt->fetch(PDO::FETCH_ASSOC)) {
+          $p = new Produto(
+            $dados['nome'],
+            $dados['descricao'],
+            $dados['preco'],
+            $dados['estoque']
+          );
+          $p->setId($dados['id']);
+          $produtos[] = $p; // adiciona ao array
+        }
+        return $produtos;
+    }
 }
+           
 ?>

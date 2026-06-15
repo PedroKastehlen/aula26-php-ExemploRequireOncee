@@ -1,5 +1,6 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config/config.php';
+$pdo = Config::getConfig();
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $nome = trim($_POST['nome']);
@@ -13,7 +14,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     exit;
 }
 
-include 'cabecalho.php';
+include __DIR__ . '/views/cabecalho.php';
 ?>
 
 <h2>Cadastrar Contato</h2>
@@ -25,4 +26,4 @@ include 'cabecalho.php';
     <button class="btn btn-cadastrar">Salvar</button>
 </form>
 
-<?php include 'rodape.php'; ?>
+<?php include __DIR__ .'/views/rodape.php'; ?>

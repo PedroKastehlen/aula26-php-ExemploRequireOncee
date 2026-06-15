@@ -1,6 +1,6 @@
 <?php
-require_once 'config.php';
-
+require_once __DIR__ . '/config/config.php';
+$pdo = Config::getConfig();
 $id = $_GET['id'] ?? 0;
 
 $stmt = $pdo->prepare("SELECT * FROM contatos WHERE id=?");
@@ -19,7 +19,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     exit;
 }
 
-include 'cabecalho.php';
+include __DIR__ . '/views/cabecalho.php';
 ?>
 
 <h2>Confirmar Exclusão</h2>
@@ -31,4 +31,4 @@ include 'cabecalho.php';
     <button class="btn btn-excluir">Confirmar Exclusão</button>
 </form>
 
-<?php include 'rodape.php'; ?>
+<?php include __DIR__ . '/views/rodape.php'; ?>

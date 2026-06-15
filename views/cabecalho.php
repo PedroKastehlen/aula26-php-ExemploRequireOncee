@@ -59,7 +59,7 @@ table th{
     background:black;
 }
 .btn-excluir{
-    background:gray;
+    background:red;
 }
 .btn-cadastrar{
     background:black;

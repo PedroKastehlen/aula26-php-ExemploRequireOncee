@@ -1,6 +1,6 @@
 </div>
 <footer>
-    <p>Agenda do Djone 😏</p>
+    <p>Agenda do Pedro</p>
 </footer>
 </body>
 </html>
